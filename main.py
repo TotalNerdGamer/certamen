@@ -18,22 +18,23 @@ replace = ""
 for i in range(rounds):
     replace = replace +(f"<h2>Round {i+1}</h2>\n")
     table = "<table>\n"
-    row1 = "<tr>\n<th>Q</th>\n"
-    for team in teamnames:
-        row1 = row1 + (f"<th colspan=\"3\">{team}</th>\n")
+    row1 = "<tr>\n<th style=\"border-width: 1px 5px\">Q</th>\n"
+    for team in teamnames: 
+        row1 = row1 + (f"<th colspan=\"3\" style=\"border-width: 1px 5px 1px 1px\">{team}</th>\n")
     row1 = row1 + "</tr>\n"
     table = table + row1
-    row2 = "<tr>\n<th>#</th>\n"
+    row2 = "<tr>\n<th style=\"border-width: 1px 5px\">#</th>\n"
     for team in teamnames:
-        row2 = row2 + ("<th style=\"padding:0px 5px\">T</th>\n<th style=\"padding:0px 5px\">B</th>\n<th style=\"padding:0px 15px\">A</th>\n")
+        row2 = row2 + ("<th style=\"padding:0px 5px;\">T</th>\n<th style=\"padding:0px 5px;\">B</th>\n<th style=\"padding:0px 15px; border-width: 1px 5px 1px 1px\">A</th>\n")
     row2 = row2 + "</tr>\n"
     table = table + row2
     qrows = ""
     for i in range(20):
-        row = f"<tr>\n<td>{i+1}</td>\n"
+        row = f"<tr>\n<td style=\"border-width: 1px 5px\">{i+1}</td>\n"
         for team in teamnames:
-            for _ in range(3):
-                row = row + "<td></td>\n"
+            row = row + "<td></td>\n"
+            row = row + "<td></td>\n"
+            row = row + "<td style=\"border-width: 1px 5px 1px 1px\"></td>\n"
         qrows = qrows + row
     qrows += "</tr>\n"
     table = table + qrows + "</table>"

@@ -1,0 +1,43 @@
+import weasyprint
+
+name = input("What should the file be named? ")
+teamnum = int(input("How many teams/players?(1-4) "))
+while not (1 <= teamnum <= 4):
+    print("That's not between 1 and 4.")
+    teamnum = int(input("How many teams/players?(1-4) "))
+teamnames = []
+for i in range(teamnum):
+    teamnames.append(input(f"What is the name of Team {i+1}? "))
+rounds = int(input("How many rounds? "))
+while rounds < 1:
+    print("Must be more than one.")
+    rounds = int(input("How many rounds? "))
+with open("temp.html") as f:
+    template = f.read()
+replace = ""
+for i in range(rounds):
+    replace = replace +(f"<h2>Round {i+1}</h2>\n")
+    table = "<table>\n"
+    row1 = "<tr>\n<th>Q</th>\n"
+    for team in teamnames:
+        row1 = row1 + (f"<th colspan=\"3\">{team}</th>\n")
+    row1 = row1 + "</tr>\n"
+    table = table + row1
+    row2 = "<tr>\n<th>#</th>\n"
+    for team in teamnames:
+        row2 = row2 + ("<th style=\"padding:0px 5px\">T</th>\n<th style=\"padding:0px 5px\">B</th>\n<th style=\"padding:0px 15px\">A</th>\n")
+    row2 = row2 + "</tr>\n"
+    table = table + row2
+    qrows = ""
+    for i in range(20):
+        row = f"<tr>\n<td>{i+1}</td>\n"
+        for team in teamnames:
+            for _ in range(3):
+                row = row + "<td></td>\n"
+        qrows = qrows + row
+    qrows += "</tr>\n"
+    table = table + qrows + "</table>"
+    replace = replace + table
+template = template.replace("<div></div>",replace,1)
+doc = weasyprint.HTML(string=template)
+doc.write_pdf(f"out/{name}.pdf")

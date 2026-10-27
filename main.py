@@ -1,4 +1,5 @@
 import weasyprint
+import time
 
 name = input("What should the file be named? ")
 teamnum = int(input("How many teams/players?(1-4) "))
@@ -40,5 +41,6 @@ for i in range(rounds):
     table = table + qrows + "</table>"
     replace = replace + table
 template = template.replace("<div></div>",replace,1)
+template = template.replace("<date></date>",time.strftime("%I:%M:%S %p on %m/%d/%Y"),1)
 doc = weasyprint.HTML(string=template)
 doc.write_pdf(f"out/{name}.pdf")
